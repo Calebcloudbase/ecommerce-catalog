@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetsaShop | Interactive Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-dashboard">
+
+  <div class="dashboard-wrapper">
+    
+    <!-- LEFT SIDEBAR (NETSASTOCK STYLE) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="fa-solid fa-cube logo-icon"></i>
+        <h2>Netsa<span>Shop</span></h2>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button class="menu-btn active" data-view="marketplace">
+          <i class="fa-solid fa-store"></i>
+          <span>Marketplace</span>
+        </button>
+        <button class="menu-btn" data-view="dashboard">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="menu-btn" data-view="inventory">
+          <i class="fa-solid fa-boxes-stacked"></i>
+          <span>Inventory Stock</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cart-widget" id="open-cart-btn">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <div class="cart-widget-info">
+            <span class="widget-title">Your Cart</span>
+            <span class="widget-count" id="cart-count">0 items</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN VIEW STAGE -->
+    <main class="main-stage">
+      
+      <!-- TOP HEADER BAR -->
+      <header class="top-bar">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search-input" placeholder="Search catalog...">
+        </div>
+        <div class="user-badge">
+          <i class="fa-solid fa-circle-user"></i>
+          <span>Admin Portal</span>
+        </div>
+      </header>
+
+      <!-- VIEW 1: MARKETPLACE CATALOG -->
+      <section id="view-marketplace" class="content-view active">
+        <div class="view-banner">
+          <h1>Featured Hardware</h1>
+          <p>Hover cards for 3D perspective motion. Click any card for full specs & options.</p>
+        </div>
+
+        <div class="category-filter">
+          <button class="filter-chip active" data-filter="all">All Items</button>
+          <button class="filter-chip" data-filter="hardware">Hardware</button>
+          <button class="filter-chip" data-filter="audio">Audio</button>
+          <button class="filter-chip" data-filter="gear">Gear</button>
+        </div>
+
+        <div class="cards-grid" id="products-grid">
+          <!-- Interactive cards injected dynamically -->
+        </div>
+      </section>
+
+      <!-- VIEW 2: DASHBOARD METRICS -->
+      <section id="view-dashboard" class="content-view">
+        <div class="view-banner">
+          <h1>Store Performance</h1>
+          <p>Real-time telemetry and order volume tracking.</p>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-header">
+              <span>Gross Sales</span>
+              <i class="fa-solid fa-sack-dollar"></i>
+            </div>
+            <h3>$3,420.00</h3>
+            <span class="trend positive">+12.5% this week</span>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">
+              <span>Orders Completed</span>
+              <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <h3>28</h3>
+            <span class="trend positive">+4 today</span>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">
+              <span>In Stock Items</span>
+              <i class="fa-solid fa-warehouse"></i>
+            </div>
+            <h3>142 Units</h3>
+            <span class="trend neutral">Healthy stock</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: INVENTORY STOCK -->
+      <section id="view-inventory" class="content-view">
+        <div class="view-banner">
+          <h1>Inventory Management</h1>
+          <p>Live inventory counts and status monitoring.</p>
+        </div>
+        <div class="inventory-table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Category</th>
+                <th>Stock Level</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- PRODUCT DETAIL POPUP MODAL -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="close-modal">&times;</button>
+      <div class="modal-body" id="modal-content">
+        <!-- Injected on card click -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT CART PANEL -->
+  <div class="cart-drawer-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> Shopping Cart</h3>
+      <button id="close-cart-btn" class="drawer-close">&times;</button>
+    </div>
+    <div class="drawer-body" id="cart-items-list"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total Amount:</span>
+        <strong id="cart-total">$0.00</strong>
+      </div>
+      <button class="action-btn checkout-btn" id="checkout-btn">Checkout Now</button>
+      <button class="action-btn clear-btn" id="clear-cart-btn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
